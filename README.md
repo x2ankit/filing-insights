@@ -104,28 +104,39 @@ The system is implemented as a **modular monolith** ([Architecture_v1.0.md](spec
 - **Frontend:** React 19, TypeScript 5.7, Vite 6, `lucide-react` icons, custom CSS design tokens (light & dark themes).
 
 ```mermaid
-flowchart TB
-    subgraph S1["1. Ingestion & Layer 1 (Immutable)"]
-        direction LR
-        A["JSON Upload / Body"] --> B["parser.py (<= 10 MB, SHA-256)"] --> C["Layer 1: RawRecord"]
+flowchart LR
+    subgraph INPUT["1. Input and validation"]
+        direction TB
+        A["Filing JSON"] --> B["FastAPI and parser<br/>Input limits · JSON checks · SHA-256"]
+        B --> C["Layer 1<br/>RawRecord"]
+        C --> D["Validation and normalization<br/>Dates · units · field-level issues"]
+        D --> E["Layer 2<br/>NormalizedRecord"]
     end
 
-    subgraph S2["2. Validation & Reconciliation (Layers 2–3)"]
-        direction LR
-        D["validator_normalizer.py"] --> E["Layer 2: NormalizedRecord"] --> F["reconciler.py (DUP / VER)"] --> G["Layer 3: SelectedFinancialRecord"]
+    subgraph RECON["2. Reconciliation"]
+        direction TB
+        E --> F["Duplicate and revision handling<br/>Preserve source versions"]
+        F --> G["Layer 3<br/>Selected financial records"]
     end
 
-    subgraph S3["3. Deterministic Analytical Engines"]
-        direction LR
-        H["financial_engine.py (FY, Margins, Deltas)"] --> I["events_findings_engine.py (Events, Loans, Pareto)"]
+    subgraph ANALYZE["3. Deterministic analysis"]
+        direction TB
+        G --> H["Financial analysis<br/>FY coverage · margins · changes"]
+        F --> I["Corporate events<br/>Company profile · timeline · loans"]
+        H --> J["Findings and prioritisation"]
+        I --> J
     end
 
-    subgraph S4["4. Evidence & Presentation"]
-        direction LR
-        J["story_engine.py (Registry C001.. + Story)"] --> K["AnalysisReport -> React BI Dashboard"]
+    subgraph RESULT["4. Evidence and presentation"]
+        direction TB
+        J --> K["Evidence registry<br/>Claims linked to source filings"]
+        K --> L["Deterministic company story"]
+        L --> M["AnalysisReport"]
+        M --> N["React dashboard"]
     end
 
-    S1 --> S2 --> S3 --> S4
+    X["No LLM or AI model<br/>All processing and narrative generation are deterministic."]
+    X -.-> L
 ```
 
 ---

@@ -1,11 +1,11 @@
-# FileSure: A Company's Story (`filing-insights`)
+# FileSure: A Company's Story
 
 ![Python](https://img.shields.io/badge/Python-3.12.14-3776AB?style=flat-square)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.169.0-009688?style=flat-square)
-![React](https://img.shields.io/badge/React-19.0.0-61DAFB?style=flat-square)
+![React](https://img.shields.io/badge/React-19.0.0-149ECA?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.7.2-3178C6?style=flat-square)
-![Methodology](https://img.shields.io/badge/Methodology-v1.1_Frozen-1E3A5F?style=flat-square)
-![Tests](https://img.shields.io/badge/pytest-17_passed-166534?style=flat-square)
+![Methodology](https://img.shields.io/badge/Methodology-v1.1%20Frozen-1E3A5F?style=flat-square)
+![Tests](https://img.shields.io/badge/pytest-17%20passed-166534?style=flat-square)
 
 Deterministic, evidence-backed corporate filing intelligence.  
 Transforms raw company JSON filing records into a validated financial history, chronological corporate event ledger, Pareto-prioritised investigation report, and verifiable company story—without relying on an LLM for any calculation, normalization, or classification.
@@ -104,18 +104,29 @@ The system is implemented as a **modular monolith** ([Architecture_v1.0.md](spec
 - **Frontend:** React 19, TypeScript 5.7, Vite 6, `lucide-react` icons, custom CSS design tokens (light & dark themes).
 
 ```mermaid
-flowchart LR
-    A["JSON Upload / Body"] --> B["parser.py\n(Size <= 10 MB, <= 50k records,\nSHA-256 hash)"]
-    B --> C["Layer 1: RawRecord\n(Frozen / Immutable)"]
-    C --> D["validator_normalizer.py\n(Field-level validation,\nDates & Units -> Decimal)"]
-    D --> E["Layer 2: NormalizedRecord\n(4 Processing Outcomes)"]
-    E --> F["reconciler.py\n(DUP 001-004, VER 001-004)"]
-    F --> G["Layer 3: SelectedFinancialRecord"]
-    G --> H["financial_engine.py\n(FY Coverage, Margins, Deltas)"]
-    E --> I["events_findings_engine.py\n(Events, Loan Chronology, Pareto)"]
-    H --> I
-    I --> J["story_engine.py\n(Evidence Registry C001.. +\n8-Part Deterministic Narrative)"]
-    J --> K["AnalysisReport JSON\n-> React BI Dashboard"]
+flowchart TD
+    subgraph S1["1. Ingestion & Layer 1 (Immutable)"]
+        A["JSON Upload / Body"] --> B["parser.py: Size <= 10 MB, <= 50k records, SHA-256"]
+        B --> C["Layer 1: RawRecord (Frozen)"]
+    end
+
+    subgraph S2["2. Validation & Reconciliation (Layers 2–3)"]
+        C --> D["validator_normalizer.py: Field Validation, Dates, Units -> Decimal"]
+        D --> E["Layer 2: NormalizedRecord (4 Outcomes)"]
+        E --> F["reconciler.py: DUP 001–004, VER 001–004"]
+        F --> G["Layer 3: SelectedFinancialRecord"]
+    end
+
+    subgraph S3["3. Deterministic Analytical Engines"]
+        G --> H["financial_engine.py: FY Coverage, Margins, Deltas"]
+        E --> I["events_findings_engine.py: Events, Loans, Pareto"]
+        H --> I
+    end
+
+    subgraph S4["4. Evidence & Presentation"]
+        I --> J["story_engine.py: Registry C001.. + 8-Part Story"]
+        J --> K["AnalysisReport JSON -> React BI Dashboard"]
+    end
 ```
 
 ---

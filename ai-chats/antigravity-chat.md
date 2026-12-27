@@ -1360,3 +1360,141 @@ d:\workspace\filesure\filing-insights\ai-chats\antigravity-chat.md
 </ADDITIONAL_METADATA>
 
 ---
+
+## Assistant (2026-12-27T19:14:57Z)
+
+Updated [antigravity-chat.md](file:///d:/workspace/filesure/filing-insights/ai-chats/antigravity-chat.md) directly from `transcript_full.jsonl` (`74,171` bytes, `49` verbatim `USER_INPUT` and `PLANNER_RESPONSE` entries from the start of the conversation through the deployment-preparation turn).
+
+---
+
+## User (2026-12-27T19:15:24Z)
+
+<USER_REQUEST>
+perform the final pre push audit and publish the filesure project to the existing github repository
+
+repository: https://github.com/x2ankit/filing-insights
+branch: main
+
+1. inspect git status and all tracked and untracked files
+2. verify all six frozen specification files still match their original sha256 hashes
+3. verify ai-chats exports and ai-chat-links.txt are present and genuine
+4. check for secrets credentials local environment files node_modules build artifacts and unintended files
+5. inspect the complete changes including the README and deployment configuration
+6. confirm no application code or frozen specifications were unintentionally modified
+7. run backend tests and frontend production build
+8. stage only the intended project files
+9. create logical commits with clear conventional commit messages
+10. verify the commit history and staged/unstaged state
+11. push main to the existing origin
+
+do not deploy anything
+do not modify application functionality
+do not overwrite or delete files
+do not force push
+do not amend existing commits
+
+if any audit check fails or the remote contains unexpected commits, stop and report the issue instead of pushing
+
+after pushing, report the commit hashes, files included, test results and github repository URL
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-28T00:45:24+05:30.
+
+The user's current state is as follows:
+Active Document: d:\workspace\filesure\filing-insights\README.md (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 360
+</ADDITIONAL_METADATA>
+
+---
+
+## Assistant (2026-12-27T19:15:57Z)
+
+The pre-push audit passed and `main` has been pushed to `https://github.com/x2ankit/filing-insights`.
+
+### 1. Audit & Verification Results
+- **Remote before push:** Empty (`git ls-remote origin` returned no refs).
+- **Frozen `specs/` SHA-256 hashes:** All 6 files matched their original hashes identically.
+- **AI Chat Artifacts:** `ai-chats/antigravity-chat.md` (`74,171 B`), `ai-chats/gpt-chats.md` (`201,770 B`), and `ai-chat-links.txt` (`https://chatgpt.com/share/6b31568e-fac8-83e8-be02-ec69ae6077d8`) verified present.
+- **Working tree hygiene:** No `.env`, `node_modules/`, `dist/`, `__pycache__/`, `.pytest_cache/`, or `*.tsbuildinfo` files committed. Clean working tree after commits.
+- **Backend `pytest`:** `17 passed in 0.60s`.
+- **Frontend Production Build (`tsc -b && vite build`):** Passed in `1.59s`.
+
+---
+
+### 2. Pushed Commits (`main` → `origin/main`)
+
+1. **`6917215`** — `chore: initialize repository ignore rules and frozen specifications` (7 files)
+   - `.gitignore`, `specs/Architecture_v1.0.md`, `specs/Implementation_Plan.md`, `specs/Methodology_v1.1.md`, `specs/PRD_v1.1.md`, `specs/README_EXPORT.md`, `specs/filings.json`
+2. **`268d897`** — `feat(backend): implement deterministic filing analysis pipeline and tests` (17 files)
+   - `backend/requirements.txt`, `backend/pyproject.toml`, `backend/benchmark.py`, `backend/app/*` (11 files), `backend/tests/*` (3 files)
+3. **`71b2451`** — `feat(frontend): add responsive company story BI dashboard with dark theme` (16 files)
+   - `frontend/package.json`, `frontend/package-lock.json`, `frontend/index.html`, `frontend/tsconfig.json`, `frontend/vite.config.ts`, `frontend/src/*` (11 files)
+4. **`c24165b`** — `docs: add engineering README, deployment configs, and AI chat exports` (9 files)
+   - `README.md`, `render.yaml`, `backend/Dockerfile`, `backend/.env.example`, `frontend/vercel.json`, `frontend/.env.example`, `ai-chats/antigravity-chat.md`, `ai-chats/gpt-chats.md`, `ai-chat-links.txt`
+
+---
+
+### 3. Repository URL
+- **GitHub:** https://github.com/x2ankit/filing-insights (`main` branch tracking `origin/main`)
+
+*(No deployment was triggered.)*
+
+---
+
+## User (2026-12-27T19:19:05Z)
+
+<USER_REQUEST>
+fix the github README presentation based on the screenshots
+
+make only README and necessary documentation asset changes. do not modify application code or architecture.
+
+1. change the main heading from "FileSure: A Company's Story (filing-insights)" to "FileSure: A Company's Story". remove the repository slug from the visible heading.
+
+2. fix all broken images and badges.
+   inspect every image and badge URL in README.md.
+   verify external badge URLs and local image paths.
+   ensure local paths use correct case and resolve from the repository root.
+   do not invent image URLs or add decorative assets unnecessarily.
+
+3. redesign the architecture diagram.
+   the current diagram is excessively wide and difficult to read.
+   use a compact top-to-bottom Mermaid flowchart.
+   organize related processing stages into logical groups or subgraphs.
+   preserve all important pipeline stages and relationships.
+   ensure it remains readable on GitHub desktop and mobile without horizontal scrolling.
+
+4. inspect the rendered README structure, heading hierarchy, spacing and image sizing.
+
+5. verify every local image reference and badge URL format.
+
+do not change technical documentation content, metrics, formulas or claims.
+do not modify application code or dependencies.
+do not commit, push or deploy.
+
+report the exact files changed and validation results.
+
+and then add this conversation to the antiggravitt chats then push it again 
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-12-28T00:49:05+05:30.
+
+The user's current state is as follows:
+Active Document: d:\workspace\filesure\filing-insights\backend\app\config.py (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 1
+Other open documents:
+- d:\workspace\filesure\filing-insights\README.md (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>
+
+---
+
+## Assistant (2026-12-27T19:19:29Z)
+
+Checking the 6 shields.io badge URLs (`task-318`); waiting for HTTP status and content-type results.
+
+---
+
+## Assistant (2026-12-27T19:22:05Z)
+
+Validating updated `README.md` badge URLs and local links, and updating `ai-chats/antigravity-chat.md` (`task-328`).
+
+---

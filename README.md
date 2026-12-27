@@ -1,11 +1,11 @@
 # FileSure: A Company's Story
 
-![Python](https://img.shields.io/badge/Python-3.12.14-3776AB?style=flat-square)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.169.0-009688?style=flat-square)
-![React](https://img.shields.io/badge/React-19.0.0-149ECA?style=flat-square)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7.2-3178C6?style=flat-square)
-![Methodology](https://img.shields.io/badge/Methodology-v1.1%20Frozen-1E3A5F?style=flat-square)
-![Tests](https://img.shields.io/badge/pytest-17%20passed-166534?style=flat-square)
+![Python](docs/badges/python.svg)
+![FastAPI](docs/badges/fastapi.svg)
+![React](docs/badges/react.svg)
+![TypeScript](docs/badges/typescript.svg)
+![Methodology](docs/badges/methodology.svg)
+![Tests](docs/badges/tests.svg)
 
 Deterministic, evidence-backed corporate filing intelligence.  
 Transforms raw company JSON filing records into a validated financial history, chronological corporate event ledger, Pareto-prioritised investigation report, and verifiable company story—without relying on an LLM for any calculation, normalization, or classification.
